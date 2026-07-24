@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Gravity Mario - 2D Platformer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Game Canvas -->
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+        <!-- HUD Overlay -->
+        <div id="hud">
+            <!-- Top Bar Info -->
+            <div class="hud-top">
+                <div class="hud-box">
+                    <span class="hud-label">MARIO</span>
+                    <span id="score-val" class="hud-value">000000</span>
+                </div>
+                <div class="hud-box">
+                    <span class="hud-label">COINS</span>
+                    <span class="hud-value"><span class="coin-icon">🪙</span> × <span id="coin-val">00</span></span>
+                </div>
+                <div class="hud-box">
+                    <span class="hud-label">LEVEL</span>
+                    <span id="level-val" class="hud-value">1-1</span>
+                </div>
+                <div class="hud-box">
+                    <span class="hud-label">LIVES</span>
+                    <div id="lives-container" class="hud-value">❤️❤️❤️</div>
+                </div>
+                <div class="hud-box">
+                    <span class="hud-label">TIME</span>
+                    <span id="time-val" class="hud-value">300</span>
+                </div>
+            </div>
+
+            <!-- Gravity & Stamina Bar Overlay -->
+            <div class="hud-bottom">
+                <div class="stamina-container">
+                    <div class="stamina-header">
+                        <span class="stamina-title">⚡ GRAVITY POWER</span>
+                        <span id="stamina-text">100%</span>
+                    </div>
+                    <div class="stamina-bar-bg">
+                        <div id="stamina-fill" class="stamina-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <div class="gravity-badge" id="gravity-badge">
+                    <span id="gravity-icon" class="grav-icon down">↓</span>
+                    <span id="gravity-text" class="grav-text">NORMAL</span>
+                </div>
+            </div>
+
+            <!-- Toast / Message Box -->
+            <div id="game-toast" class="toast hidden"></div>
+        </div>
+
+        <!-- Controls Guide Footer -->
+        <div class="controls-guide">
+            <div class="key-badge"><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd> Move</div>
+            <div class="key-badge"><kbd>Space</kbd> / <kbd>W</kbd> Jump</div>
+            <div class="key-badge highlight"><kbd>Shift</kbd> / <kbd>G</kbd> Anti-Gravity Flip</div>
+            <div class="key-badge"><kbd>R</kbd> Restart Level</div>
+            <div class="key-badge"><kbd>M</kbd> Mute Audio</div>
+        </div>
+    </div>
+
+    <!-- Modular Game Scripts -->
+    <script src="js/audio.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
