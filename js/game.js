@@ -92,6 +92,53 @@ class Game {
                 this.startNewGame();
             }
         });
+
+        // Touch Controls helper for mobile buttons
+        const bindTouchButton = (btnId, keyName) => {
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
+
+            const handleStart = (e) => {
+                e.preventDefault();
+                audio.init();
+                btn.classList.add('active');
+
+                if (this.state === GAME_STATES.MENU) {
+                    this.startNewGame();
+                    return;
+                } else if (this.state === GAME_STATES.LEVEL_CLEAR) {
+                    if (this.currentLevelIndex < this.levelFactories.length - 1) {
+                        this.currentLevelIndex++;
+                        this.loadCurrentLevel();
+                    } else {
+                        this.startNewGame();
+                    }
+                    return;
+                } else if (this.state === GAME_STATES.GAME_OVER) {
+                    this.startNewGame();
+                    return;
+                }
+
+                this.keys[keyName] = true;
+            };
+
+            const handleEnd = (e) => {
+                e.preventDefault();
+                btn.classList.remove('active');
+                this.keys[keyName] = false;
+            };
+
+            btn.addEventListener('touchstart', handleStart, { passive: false });
+            btn.addEventListener('touchend', handleEnd, { passive: false });
+            btn.addEventListener('mousedown', handleStart);
+            btn.addEventListener('mouseup', handleEnd);
+            btn.addEventListener('mouseleave', handleEnd);
+        };
+
+        bindTouchButton('btn-left', 'ArrowLeft');
+        bindTouchButton('btn-right', 'ArrowRight');
+        bindTouchButton('btn-jump', 'Space');
+        bindTouchButton('btn-grav', 'ShiftLeft');
     }
 
     startNewGame() {

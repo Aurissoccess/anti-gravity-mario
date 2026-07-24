@@ -271,3 +271,162 @@ kbd {
     opacity: 0;
     pointer-events: none;
 }
+
+/* --- Touch Controls for Mobile Devices --- */
+.touch-overlay {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    width: 100%;
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.touch-group {
+    display: flex;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+.touch-btn {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(6px);
+    border: 2px solid rgba(0, 242, 254, 0.4);
+    color: #ffffff;
+    font-family: var(--font-arcade);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), inset 0 0 10px rgba(0, 242, 254, 0.2);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.05s ease, background 0.1s ease;
+}
+
+.touch-btn:active, .touch-btn.active {
+    transform: scale(0.92);
+    background: rgba(0, 242, 254, 0.3);
+    border-color: #00f2fe;
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.8);
+}
+
+.touch-btn.jump-btn {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    background: rgba(72, 187, 120, 0.3);
+    border-color: #48bb78;
+    font-size: 10px;
+    color: #48bb78;
+}
+
+.touch-btn.jump-btn:active, .touch-btn.jump-btn.active {
+    background: rgba(72, 187, 120, 0.6);
+    box-shadow: 0 0 20px rgba(72, 187, 120, 0.8);
+}
+
+.touch-btn.grav-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: rgba(237, 100, 166, 0.3);
+    border-color: #ed64a6;
+    font-size: 9px;
+    color: #ed64a6;
+}
+
+.touch-btn.grav-btn:active, .touch-btn.grav-btn.active {
+    background: rgba(237, 100, 166, 0.6);
+    box-shadow: 0 0 20px rgba(237, 100, 166, 0.8);
+}
+
+/* --- Mobile Responsive Media Queries --- */
+@media (max-width: 768px) {
+    body {
+        padding: 0;
+        justify-content: flex-start;
+    }
+
+    #game-container {
+        width: 100vw;
+        height: calc(100vw * 0.5625); /* 16:9 Aspect Ratio */
+        max-height: 100vh;
+        border-radius: 0;
+        border: none;
+    }
+
+    #hud {
+        padding: 8px;
+    }
+
+    .hud-top {
+        padding: 6px 10px;
+    }
+
+    .hud-label {
+        font-size: 8px;
+    }
+
+    .hud-value {
+        font-size: 10px;
+    }
+
+    .stamina-container {
+        width: 170px;
+        padding: 6px 8px;
+    }
+
+    .stamina-header {
+        font-size: 8px;
+    }
+
+    .stamina-bar-bg {
+        height: 8px;
+    }
+
+    .gravity-badge {
+        padding: 4px 10px;
+    }
+
+    .grav-icon {
+        width: 22px;
+        height: 22px;
+        font-size: 14px;
+    }
+
+    .grav-text {
+        font-size: 9px;
+    }
+
+    .controls-guide {
+        display: none; /* Hide keyboard guide on touch screens */
+    }
+
+    .touch-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 12px;
+    }
+
+    .touch-btn.jump-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 9px;
+    }
+
+    .touch-btn.grav-btn {
+        width: 54px;
+        height: 54px;
+        font-size: 8px;
+    }
+}
+
